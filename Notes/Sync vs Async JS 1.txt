@@ -1,0 +1,110 @@
+To Begin With : 
+	Install node js, npm
+	Install VS code (best for js)
+	Install playwright with setup	- npm init playwright@latest and choose the options as required
+	Install Playwright only		- npm install playwright@latest	//now need to install the browsers too
+	Install browsers   		- npx playwright install
+	check version 		- npx playwright --version
+	Update Playwright	- npm install -D @playwright/test@latest
+	See the report 		- npx playwright show-report
+	Run the test		- npx playwright test tests/plyNotes.spec.js 
+
+Test file names should have .spec.js as suffix - amazonTest.spec.js
+
+Example file : 
+import {test, expect, chromium, firefox, webkit} from '@playwright/test'
+
+test('test file name
+Here we are importing test, browser names from @playwright/test module
+
+
+
+
+
+JS is both synchronous and asynchronous based on the situation.
+JS is single-threaded and has an event loop.
+It runs the synchronous code line by line first, if it encounters an asynchronous function like setTimeout, 
+-> it starts the task
+-> Move on to the next task without waiting
+-> Get notified when this task is completed
+This make js non-blocking in such asynchronous cases.
+
+Normal Tasks like console.log() etc are finished immediately, JS executes them synchronously
+But Few async tasks like browser loading, waiting for api response, waiting for user input does not finish immediately,
+so JS starts these tasks and moves to the next task without waiting for them to finish (which would block the execution)
+
+JS has few ways to handle these asynchronous tasks
+1)Promises - A Promise in JS is an object, that represents the eventful completion (or failure) of an asynchronous operation and its resulting value.
+
+Consider below example :
+
+let browserLaunchPromise = new Promise((resolve, reject) => {
+    //setTimeout mimics the launch of browser taking 5 seconds
+    setTimeout(() => {
+        let isLaunched = true; // Simulate browser launch success or failure
+        if (isLaunched) {
+            resolve('Browser launched successfully');
+        } else {
+            reject('Browser launch failed');
+        }
+    }, 5000); // Simulate 5 seconds for browser to launch
+});
+
+console.log('launching the browser'); // This will print first
+browserLaunchPromise
+    .then((response) => {
+        console.log(response); // Prints after 5 seconds: "browser launched"
+        console.log('browser launched'); // Print when browser launch completes
+        
+        // Perform additional tasks after the browser is launched
+        console.log('Performing additional tasks after browser launch');
+        // Example of further tasks
+        console.log('Navigating to website...');
+        console.log('Executing automated actions...');
+    })
+    .catch((error) => {
+        console.log(error); // In case browser launch fails
+    });
+	
+here we considered promise for launching browser which is taking 5s. Using promises we need to put all the successive actions in the .then() method on Promise, 
+if there are many async tasks, we need to nest .then() methods, which will be very messy.
+To make this asynchronous task handling look like synchronous code and cleaner code, we use async and await.
+same code using async and await 
+
+let browserLaunchPromise = new Promise((resolve, reject) => {
+    //setTimeout mimics the launch of browser taking 5 seconds
+    setTimeout(() => {
+        let isLaunched = true; // Simulate browser launch success or failure
+        if (isLaunched) {
+            resolve('Browser launched successfully');
+        } else {
+            reject('Browser launch failed');
+        }
+    }, 5000); // Simulate 5 seconds for browser to launch
+});
+
+async function bowserLaunch() {
+    console.log('launching the browser'); // This will print first
+    try{
+        let response = await browserLaunchPromise;
+        console.log(response)
+        console.log('browser launched'); // Print when browser launch completes
+        
+        // Perform additional tasks after the browser is launched
+        console.log('Performing additional tasks after browser launch');
+        // Example of further tasks
+        console.log('Navigating to website...');
+        console.log('Executing automated actions...');
+    }
+    catch(error){
+        console.log('Error occured while launching the browser')
+        console.log(`Error : ${error}`)
+    }
+}
+
+await bowserLaunch()
+
+Without async/await: We use .then() to handle the resolved promise and print the "browser launched" message, followed by additional tasks.
+
+With async/await: We simplify the code, making it more synchronous-looking while maintaining the asynchronous nature. This ensures that the flow is more readable, 
+and tasks after the browser launch are handled more intuitively.

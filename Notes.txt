@@ -1,0 +1,9 @@
+Adding the project to git for the first time
+• Create a project folder in the local
+• Login/Signup to github, create a new repository with any name 'playwright_js'
+• Open powershell in the project folder
+• The commands below
+-> git init //This creates a .git directory in your project folder, marking it as a Git repository.
+• 
+• 
+• 

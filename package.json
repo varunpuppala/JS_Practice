@@ -1,0 +1,24 @@
+{
+  "name": "js_playwright",
+  "version": "1.0.0",
+  "main": "jsPractice.js",
+  "scripts": {
+    "practice_test": "npx playwright test amazon.spec.js --headed",
+    "api_spec": "npx playwright test tests/api.spec.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.54.1",
+    "@types/node": "^22.12.0"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "dotenv": "^16.5.0",
+    "exceljs": "^4.4.0",
+    "playwright": "^1.51.1"
+  }
+}

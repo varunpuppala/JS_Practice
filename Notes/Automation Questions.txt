@@ -1,0 +1,268 @@
+1. What are some common testing frameworks you have used in your automation experience?
+2. Difference between unit testing and integration testing.
+3. How do you handle dynamic content on a web page when writing test cases?
+4. How do you handle exceptions and errors in your automated test scripts?
+5. How do you integrate your automated tests with a continuous integration system?
+6. What is the difference between a test plan and a test strategy?
+7. Explain the Page Object Model (POM) and how it can be used in automation testing.
+8. How do you ensure that your test scripts are maintainable and reusable?
+9. How do you handle browser compatibility issues in your automation tests?
+10. When does a tester prefer manual testing over automation testing?
+11. Who is responsible for test automation among developers and the QA?
+15. What are some common risks associated with automated testing?
+16. What do you understand by CAPTCHA?
+17. How can you automate the testing of CAPTCHA?
+18. Name the environment supported by QTP?
+20. What are some XPath Axes?
+
+1. Elaborate your plan for automation testing of web applications.
+2. How do you distinguish a good framework?
+3. Describe the concept of browser automation.
+6. Can you tell the difference between open source, vendor, and in-house tools in automated testing?
+7. On average, how many test cases can you automate per day?
+8. Under what conditions can you not use automation testing for the Agile method?
+9. Can you achieve 100% automation?
+10. How would you measure the success of automation testing?
+
+1. Describe some tools for automating testing.
+2. What are the steps involved in automation process?
+3. What is a test script?
+4. How would you select a good test automation tool?
+5. What do you mean by modular testing framework?
+7. Can you conduct cross-browser testing?
+8. Where can you maintain information like URL, login, and password?
+9. Tell me some extensions and test assets of QTP.
+10. What is Cucumber?
+
+
+1. Common Testing Frameworks in Automation:
+JUnit: A widely used testing framework for Java applications.
+
+TestNG: A testing framework inspired by JUnit, designed for test configuration, parallel test execution, and flexibility.
+
+Selenium: A browser automation framework for testing web applications.
+
+Cucumber: A tool for Behavior-Driven Development (BDD), supporting Gherkin syntax for writing test cases.
+
+Appium: A mobile app automation testing framework.
+
+Robot Framework: A generic test automation framework for acceptance testing and robotic process automation (RPA).
+
+Mocha: A testing framework for Node.js applications.
+
+2. Difference Between Unit Testing and Integration Testing:
+Unit Testing:
+
+Tests individual components or functions in isolation.
+
+Ensures that a specific function or module works as expected.
+
+Performed by developers.
+
+Integration Testing:
+
+Tests the interaction between multiple components or systems.
+
+Focuses on verifying that different modules work together.
+
+Performed by QA or developers.
+
+3. Handling Dynamic Content on a Web Page in Test Cases:
+Use dynamic locators: Utilize XPath or CSS selectors with dynamic attributes, such as using contains(), starts-with(), or using regular expressions.
+
+Wait Strategies: Implement explicit or implicit waits to handle elements that load asynchronously.
+
+JavaScript Execution: Use JavaScript execution to retrieve dynamic content if necessary.
+
+4. Handling Exceptions and Errors in Automated Test Scripts:
+Try-Catch Blocks: Catch exceptions and handle them appropriately by logging and taking necessary actions like screenshots or retries.
+
+Logging: Log detailed information about the error to help with debugging.
+
+Custom Error Messages: Use clear error messages to understand where and why the failure occurred.
+
+5. Integrating Automated Tests with Continuous Integration (CI) Systems:
+CI Tools: Use Jenkins, Travis CI, CircleCI, or GitLab CI to run automated tests whenever new code is committed.
+
+Version Control Integration: Connect your automation scripts to a version control system like Git.
+
+Test Reports: Generate test execution reports and set up notifications for test results.
+
+6. Difference Between a Test Plan and a Test Strategy:
+Test Plan: A detailed document that outlines the scope, approach, resources, schedule, and activities for testing a product. It focuses on the testing process and deliverables.
+
+Test Strategy: A high-level document that defines the general approach to testing, including types of testing, tools, and techniques to be used. It is part of the overall test planning process.
+
+7. Page Object Model (POM) in Automation Testing:
+POM is a design pattern used in Selenium and other automation tools to create an object-oriented class that serves as an interface to a web page.
+
+Advantages:
+
+Reduces duplication of code.
+
+Enhances maintainability and reusability.
+
+Makes it easier to update tests when the UI changes.
+
+8. Ensuring Test Scripts are Maintainable and Reusable:
+Modular Approach: Break tests into reusable methods and functions.
+
+Use of POM: Organize locators and actions into page objects.
+
+Consistent Naming Conventions: Use descriptive and consistent naming for test methods and variables.
+
+Configuration Files: Store configurations (URLs, credentials) in external files.
+
+9. Handling Browser Compatibility in Automation Tests:
+Cross-browser Testing: Use Selenium Grid, BrowserStack, or Sauce Labs to test across multiple browsers.
+
+Conditional Logic: Write browser-specific code using capabilities in Selenium.
+
+Automated Browser Launch: Ensure that the test suite supports different browser types and versions.
+
+10. When to Prefer Manual Testing Over Automation Testing:
+Exploratory Testing: When new features are being explored and not yet fully defined.
+
+Short-Term Projects: When the overhead of automation does not justify the effort.
+
+Ad-hoc Testing: For one-off or infrequent test cases.
+
+Complex UI Interactions: For intricate interactions where automation is difficult or unstable.
+
+11. Responsibility for Test Automation:
+QA Engineers: Usually responsible for writing and maintaining automated test scripts.
+
+Developers: Sometimes collaborate in automating unit tests or CI/CD pipelines.
+
+15. Common Risks in Automated Testing:
+Flaky Tests: Tests that fail intermittently due to environmental or network issues.
+
+High Maintenance: Automation scripts require updates whenever the application changes.
+
+False Positives/Negatives: Automation might miss or falsely report issues if not configured properly.
+
+Overhead: Initial setup and maintenance can be time-consuming.
+
+16. What is CAPTCHA?
+CAPTCHA (Completely Automated Public Turing test to tell Computers and Humans Apart) is a challenge-response test to ensure the user is a human and not a bot, typically involving identifying distorted text or images.
+
+17. Automating CAPTCHA Testing:
+CAPTCHA tests are designed to prevent automation, so direct automation is usually not feasible.
+
+Workarounds: Using CAPTCHA-solving services or integrating manual intervention.
+
+Bypass: Disable CAPTCHA during automated testing in development environments.
+
+18. Environments Supported by QTP:
+QTP (QuickTest Professional) supports environments like:
+
+Web applications (IE, Firefox, Chrome)
+
+Desktop applications (Windows applications)
+
+SAP, Oracle, Java applications, etc.
+
+20. XPath Axes:
+child: Selects all child elements of the current node.
+
+parent: Selects the parent of the current node.
+
+ancestor: Selects all ancestor elements of the current node.
+
+descendant: Selects all descendant elements of the current node.
+
+following-sibling: Selects all siblings after the current node.
+
+preceding-sibling: Selects all siblings before the current node.
+
+Additional Questions:
+1. Automation Testing Plan for Web Applications:
+Test Scope: Identify the features and workflows to be tested.
+
+Test Tools: Choose suitable automation tools like Selenium, TestNG, etc.
+
+Test Cases: Write test cases for core functionalities.
+
+Data-Driven Testing: Use external data sources to test multiple inputs.
+
+Parallel Execution: Use Selenium Grid or cloud services for parallel test execution.
+
+2. Distinguishing a Good Framework:
+Modular: Easy to maintain and update.
+
+Extensible: Supports future enhancements.
+
+Reusability: Promotes reusing code for different tests.
+
+Clear Reporting: Generates meaningful test execution reports.
+
+Version Control: Integrated with version control systems like Git.
+
+3. Browser Automation Concept:
+Definition: Using tools like Selenium to simulate user interactions with web browsers for testing purposes.
+
+Use Case: Automating tasks like form submissions, clicks, and navigation.
+
+6. Open Source, Vendor, and In-house Tools:
+Open Source Tools: Free and community-supported tools like Selenium.
+
+Vendor Tools: Commercial tools with vendor support, such as QTP/UFT.
+
+In-house Tools: Custom-built tools tailored to specific needs.
+
+7. Average Test Cases Automated Per Day:
+Depends on complexity, but typically 3-10 test cases per day for moderately complex scenarios.
+
+8. When Automation is Not Suitable for Agile:
+Fast-changing Requirements: If features change rapidly, automation may not keep up.
+
+Short Sprints: In agile sprints, where time for automation is limited.
+
+Exploratory Testing: When new features require human insights.
+
+9. Achieving 100% Automation:
+Not always feasible: Some scenarios, especially involving UI/UX, are better tested manually.
+
+10. Measuring Success of Automation:
+Test Coverage: The percentage of tests automated.
+
+Reduction in Manual Effort: Time saved due to automated tests.
+
+Defect Detection Rate: How effectively the automation detects bugs.
+
+1. Tools for Automating Testing:
+Selenium, Appium, JUnit, TestNG, Cucumber, QTP, Jest.
+
+2. Steps Involved in Automation Process:
+Identify test cases for automation.
+
+Select appropriate tools.
+
+Write and execute test scripts.
+
+Integrate with CI/CD.
+
+Generate and analyze test reports.
+
+3. Test Script:
+A set of instructions written to automate a specific test case.
+
+4. Selecting a Good Test Automation Tool:
+Consider compatibility, ease of use, community support, and integration with other tools.
+
+5. Modular Testing Framework:
+A framework where test scripts are divided into reusable modules or functions, increasing maintainability.
+
+7. Cross-Browser Testing:
+Testing a web application on different browsers (e.g., Chrome, Firefox, Safari).
+
+8. Maintaining Information like URL, Login, and Password:
+Use external configuration files or environment variables.
+
+9. Extensions and Test Assets in QTP:
+Extensions: Web, Java, SAP, and other add-ins.
+
+Test Assets: Object repositories, shared actions.
+
+10. Cucumber:
+A BDD tool used for writing tests in natural language (Gherkin) that can be automated.
